@@ -1,0 +1,22 @@
+<div class="wizard">
+    <!--Step indicator-->
+    <div class="step-indicator">
+        @for (step of steps; track step; let i = $index){
+            <div class ="dot"
+                [class.active]="i === currentStep()";
+                [class.done]="i < currentStep() ">
+            {{i + 1}}
+        </div>
+    }
+</div>
+
+<!--Render active step-->
+@switch (currentStep()) {
+    @case (0) { <app-step-name (next)="next()" /> }
+    @case (1) { <app-step-race (next)="next()" (back)="back()" /> }
+    @case (2) { <app-step-class (next)="next()" (back)="back()" /> }
+    @case (3) { <app-step-background (next)="next()" (back)="back()" /> }
+    @case (4) { <app-step-stats (next)="next()" (back)="back()" /> }
+    @case (5) { <app-step-summary (back)="back()" (restart)="currentStep.set(0)" /> }
+  }
+</div>
